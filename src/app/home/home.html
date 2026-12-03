@@ -1,0 +1,130 @@
+<h1>My First Angular Project</h1>
+
+<h2>{{title}}</h2>
+
+<p>{{userName}} -- {{course}}</p>
+
+<h5>My Career Details</h5>
+<h3>{{company}}</h3>
+<p>Role: {{role}}</p>
+<p>Experience: {{experience}} years</p>
+
+<button [disabled]="isDisabled">
+    Submit
+</button>
+
+<button (click)="sub()">
+    Toggle Button
+</button>
+
+<h2>Hello {{ userName }}</h2>
+
+<button (click)="changeName()">Change Name</button>
+
+<input type="text" [(ngModel)]="myName">
+
+<input type="text" [(ngModel)]="city">
+
+<h2>My name is {{myName}} and I am from {{city}}.</h2>
+
+
+@if (isLogin) {
+<h2>Welcome Vinodh</h2>
+} @else {
+<h2>Please Login</h2>
+}
+
+<button (click)="log()">{{buttonLog}}</button>
+
+<ul>
+    @for(list of employees;track list.id) {
+    <li>{{list.id}} -- {{list.name}} -- {{list.role}}</li>
+    } @empty {
+    <li>Noo array</li>
+    }
+</ul>
+
+<table>
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(data of employees;track data.id) {
+        <tr>
+            <td>{{data.id}}</td>
+            <td>{{data.name}}</td>
+            <td>{{data.role}}</td>
+        </tr>
+        } @empty {
+        <tr>
+            <td [colSpan]="3">No data found</td>
+        </tr>
+        }
+    </tbody>
+</table>
+
+<div>
+    <input type="text" [(ngModel)]="filter">
+
+    <button (click)="clearSearch()" [disabled]="clear">Clear</button>
+
+    <h3>{{ filterEmp.length }} Employees Found</h3>
+
+    @for(data of filterEmp;track data.id) {
+    <p>{{data.name}}</p>
+    } @empty {
+    <p>No employees found</p>
+    }
+
+</div>
+
+<div>
+    <button (click)="sortEmployees()">Sort A-Z</button>
+    @for(list of employees;track list.id) {
+    <p>{{list.name}}</p>
+    }
+</div>
+
+@switch(employeeRole) {
+@case('Developer') {
+<p>You are a Developer</p>
+}
+@case('Designer') {
+<p>You are a Designer</p>
+}
+@case('Tester') {
+<p>You are a Tester</p>
+}
+@default {
+<p>Role not found</p>
+}
+}
+
+<p>{{ today | date:'shortDate' }}</p>
+
+<p>{{ price | number:'1.2-2' }}</p>
+
+<p>{{ progress | percent }}</p>
+
+@for (fruit of fruits | slice:1:4; track fruit) {
+<p>{{ fruit }}</p>
+}
+
+@for(detial of student | keyvalue; track detial.key) {
+    <p>{{detial.key}} -- {{detial.value}}</p>
+}
+
+<p [ngClass]="{
+  'active': isLoggedIn,
+  'premium': color
+}">
+  Employee Status
+</p>
+<p>Home</p>
+@for(data of emp; track data.id) {
+    <p>{{data.name}} -- {{data.role}}</p>
+}

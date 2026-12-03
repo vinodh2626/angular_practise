@@ -1,0 +1,30 @@
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 18px;
+    background-color: rgb(147, 216, 147);
+
+    h1 {
+        margin: 0;
+    }
+
+    ul {
+        display: flex;
+        align-items: center;
+        gap: 24px;
+
+        li {
+            list-style-type: none;
+
+            a {
+                text-decoration: none;
+
+                &.active {
+                    color: red;
+                    font-weight: bold;
+                }
+            }
+        }
+    }
+}

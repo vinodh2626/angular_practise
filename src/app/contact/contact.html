@@ -1,0 +1,13 @@
+@if(isLoading) {
+<p>Loading....</p>
+} @else {
+<div class="cards">
+    @for(list of users;track list.id) {
+    <div>
+        <p>{{list.name}} -- {{list.username}}</p>
+        <p>{{list.email}}</p>
+        <p>{{list.company.name}}</p>
+    </div>
+    }
+</div>
+}

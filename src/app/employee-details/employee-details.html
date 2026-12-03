@@ -1,0 +1,9 @@
+<h2>Employee Details</h2>
+
+<p>Employee ID: {{ employeeId }}</p>
+
+@if (findData) {
+<p>{{findData.name }} -- {{findData.role}}</p>
+} @else {
+<p>Employee not found</p>
+}
